@@ -48,7 +48,7 @@ namespace galina_bot
 
                             Console.WriteLine(recognizedText); //Передача распознанного текста в консоль
 
-                            await commandOrchestrator.CommandOrchestrate(recognizedText); //Исполняет команды, которые найдет в тексте
+                            commandOrchestrator.CommandOrchestrate(recognizedText); //Исполняет команды, которые найдет в тексте
                         }
                         finally { _processingLock.Release(); flag_IsRecording = false; }
                         });
