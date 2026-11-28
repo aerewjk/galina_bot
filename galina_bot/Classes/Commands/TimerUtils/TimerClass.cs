@@ -10,19 +10,20 @@ namespace galina_bot.Classes.Commands.TimerUtils
     internal class TimerClass
     {
         public static System.Timers.Timer? _activeTimer;
-        public static void setTimer(int seconds)
+        public static void setTimer(int seconds) //Метод принимает количество секунд и ставит таймер
         {
-            _activeTimer = new System.Timers.Timer(seconds*1000);
-            _activeTimer.Elapsed += (sender, e) =>
+            _activeTimer = new System.Timers.Timer(seconds*1000); //Создание таймера. сработает раз в указанное число секунд 
+
+            _activeTimer.Elapsed += (sender, e) => //Событие при срабатывании
             {
-                _activeTimer.Stop();
-                _activeTimer.Dispose();
-                SystemSounds.Beep.Play();
+                _activeTimer.Stop(); //Останавливает таймер
+                _activeTimer.Dispose(); //Очищает мусор
+                SystemSounds.Beep.Play(); //Проигрывает звук
 
                 MessageBox.Show("Таймер истек!", "GalinaBot", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
             };
             
-            _activeTimer.Start();
+            _activeTimer.Start(); //Запускаем таймер
         }
     }
 }

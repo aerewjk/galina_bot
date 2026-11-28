@@ -38,7 +38,7 @@ namespace galina_bot.Classes.Commands.Dictionaries
             if (computedTime > 0) //computedTime = 0, если в прошлом методе произошла ошибка, так что если >0, значит все отработало нормально, и таймер можно запускать
             {
                 TimerClass.setTimer(computedTime); //Запуск таймера
-                SystemSounds.Asterisk.Play();
+                SystemSounds.Asterisk.Play(); //Звук, как знак того, что система поняла команду и время
             }
 
         }

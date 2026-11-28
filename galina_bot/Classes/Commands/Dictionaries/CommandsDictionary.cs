@@ -12,10 +12,10 @@ namespace galina_bot.Classes.Commands.Dictionaries
     {
         public static readonly Dictionary<string, Action<string[]>> uniqueKeyActions = new() // Список с уникальными нетиповыми задачами
         {
-            { "привет", (args) => SystemSounds.Beep.Play() },
-            { "галя", (args) => SystemSounds.Hand.Play() },
-            {"найди", CommandActions.searchInBrowser},
-            {"таймер", CommandActions.setTimer}
+            { "привет", (args) => SystemSounds.Beep.Play() }, //Реакция в виде звука
+            { "галя", (args) => SystemSounds.Hand.Play() }, //Реакция в виде звука
+            {"найди", CommandActions.searchInBrowser}, //Забивает запрос пользователя в браузер
+            {"таймер", CommandActions.setTimer} //Ставит таймер на указанное время
         };
     }
 }
