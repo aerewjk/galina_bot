@@ -10,17 +10,23 @@ namespace galina_bot.Classes.Voice.WhisperModel.core
     {
         public async Task<string> TranscribeAudioAsync(WhisperProcessor _processor, string filePath) //Функция обработки звука
         {
-            using var fileStream = File.OpenRead(filePath);
-            string fullText = "";
-            if (_processor != null)
-            {
-                await foreach (var result in _processor.ProcessAsync(fileStream))
+            try {
+                using var fileStream = File.OpenRead(filePath);
+                string fullText = "";
+                if (_processor != null)
                 {
-                    fullText += result.Text + " ";
+                    await foreach (var result in _processor.ProcessAsync(fileStream))
+                    {
+                        fullText += result.Text + " ";
+                    }
+                    return fullText.Trim();
                 }
-                return fullText.Trim();
+                return "";
+            }catch (Exception ex)
+            {
+                Console.WriteLine($"[ОШИБКА WHISPER]: {ex.Message}"); // <--- САМОЕ ВАЖНОЕ
+                return "";
             }
-            return "";
         }
     }
 }

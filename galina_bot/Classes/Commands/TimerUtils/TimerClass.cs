@@ -9,7 +9,7 @@ namespace galina_bot.Classes.Commands.TimerUtils
 {
     internal class TimerClass
     {
-        public static System.Timers.Timer? _activeTimer;
+        private static System.Timers.Timer? _activeTimer;
         public static void setTimer(int seconds) //Метод принимает количество секунд и ставит таймер
         {
             _activeTimer = new System.Timers.Timer(seconds*1000); //Создание таймера. сработает раз в указанное число секунд 

@@ -5,6 +5,7 @@ using galina_bot.Classes.Voice.WhisperModel.core;
 using System;
 using System.CodeDom.Compiler;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,12 +21,17 @@ namespace galina_bot.Classes.Voice.WhisperModel
         private TranscribeAudio _audioTranscribe;
         private SoundRecording _soundRecorder;
         private WhisperProcessor? _processor; //Объявляем поле для processor, который необходим для транскрибирования звука
+        private WhisperFactory? _factory; //Объявляем поле factory. Оно хранит в оперативной памяти модель. Она автоматически отгружается при неактивности в 3 минуты
 
         //Константы для работы модуля
         static string[] models = ["Tiny", "Base", "Small", "Medium", "LargeV3Turbo"]; //Массив с названиями доступных моделей
         static string modelFileName = "whisperVoiceModel.bin"; //Название файла, в котором хранится модель. Используется для скачивания и проверки
         static string? choosed_model; //Переменная, в которой хранится имя выбранной пользователем модели, создается заранее.
+
+        //Создание таймера для отсчета времени неактивности
+        private static System.Timers.Timer? _InactiveTimer;
         
+
         public ModelOrchestrator() //Конструктор. Здесь создаются объекты классов
         {
             _modelCheck = new CheckModelClass();
@@ -33,6 +39,19 @@ namespace galina_bot.Classes.Voice.WhisperModel
             _modelDownloading = new ModelDownloading();
             _audioTranscribe = new TranscribeAudio();
             _soundRecorder = new SoundRecording();
+
+            _InactiveTimer = new System.Timers.Timer(3 * 60 * 1000); //таймера сработает раз в 3 минуты
+            _InactiveTimer.Elapsed += (sender, e) => //Событие при срабатывании
+            {
+                _InactiveTimer.Stop(); //Останавливает таймер
+
+                _processor?.Dispose();
+                _processor = null;
+
+                _factory?.Dispose();
+                _factory = null;
+                Console.WriteLine("Модель выгружена");
+            };
         }
         public async Task ModelSetup() //Этот метод подготавливает модель к работе. Для начала он проверяет, существует ли уже файл модели, или еще нет. Если нет, то скачивает, а после - запускает Инициализацию и настройку, которая выплевывает в поля processor
         {
@@ -54,11 +73,13 @@ namespace galina_bot.Classes.Voice.WhisperModel
                 await ModelInit();
             }
         }
-        private async Task ModelInit() //Создает и выплевывает в поле объект _processor
+        private async Task ModelInit() //Создает и выплевывает в поле объекты _processor и _factory
         {
             try
             {
-                _processor = await InitializeModelClass.InitializeModel(modelFileName);
+                var processorAndFactory = await InitializeModelClass.InitializeModel(modelFileName); //Получаем кортеж
+                _processor = processorAndFactory._processor; //Извлекаем процессор из кортежа
+                _factory = processorAndFactory._factory; //Извлекаем фабрику из кортежа
             }
             catch (Exception) 
             { 
@@ -69,14 +90,28 @@ namespace galina_bot.Classes.Voice.WhisperModel
         }
         public async Task<string> ModelTranscrybe() //Транскрибирует переданный голосовой файл в формате .wav
         {
+            if (_processor == null) //Если processor = null, значит таймер уже убивал его. Нужно инициировать его.
+            {
+                await ModelInit();
+            }
+
             if (_processor != null)
             {
+                _InactiveTimer?.Stop(); //После конца обработки команды мы перезапускаем таймер. Если проходит время - мы уничтожаем объект модели, занимающий оперативную память.
+                _InactiveTimer?.Start();
+
                 string filePath = _soundRecorder.GetTempFilePath(); //получение пути файла
                 string recognizedText = await _audioTranscribe.TranscribeAudioAsync(_processor, filePath); //передача в метод расшифровки
                 File.Delete(filePath); //Удаление файла после расшифровки
+
                 return recognizedText;
             }
-            else { return "Ошибка: Модель не была инициализирована"; }
+            return "Возникла ошибка при получении _processor";
         }
     }
 }
+
+
+
+
+

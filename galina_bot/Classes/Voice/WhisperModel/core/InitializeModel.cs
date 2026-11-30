@@ -9,15 +9,15 @@ namespace galina_bot.Classes.Voice.WhisperModel.core
 {
     internal class InitializeModelClass
     {
-        public static Task<WhisperProcessor> InitializeModel(string modelFileName) //проверка на наличие модели, настройка модели для работы. Запускать при старте работы
+        public static Task<(WhisperProcessor _processor, WhisperFactory _factory)> InitializeModel(string modelFileName) //проверка на наличие модели, настройка модели для работы. Запускать при старте работы
         {
             try
             {
-                var _whisperFactory = WhisperFactory.FromPath(modelFileName);
-                var _processor = _whisperFactory.CreateBuilder()
+                var _factory = WhisperFactory.FromPath(modelFileName);
+                var _processor = _factory.CreateBuilder()
                     .WithLanguage("ru")
                     .Build();
-                return Task.FromResult(_processor);
+                return Task.FromResult((_processor, _factory));
             }
             catch (Exception)
             {
