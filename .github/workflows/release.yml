@@ -17,6 +17,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: main
+          fetch-tags: true # <--- ДОБАВЛЕНО: Робот теперь скачает теги
 
       - name: Install Rust and git-cliff
         run: |
@@ -47,6 +48,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: main
+          fetch-tags: true # <--- ДОБАВЛЕНО: Чтобы сборка видела теги
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -54,12 +56,9 @@ jobs:
           dotnet-version: '9.0.x'
 
       - name: Publish Project
-        # Собираем как Framework-dependent (--self-contained false)
-        # Это оставит только exe, pdb и папку runtimes
         run: dotnet publish -c Release -r win-x64 --self-contained false -o ./publish
 
       - name: Cleanup Runtimes
-        # Удаляем лишние архитектуры, чтобы не тащить их в архив
         run: |
           Remove-Item -Path "./publish/runtimes/win-arm64" -Recurse -Force -ErrorAction SilentlyContinue
           Remove-Item -Path "./publish/runtimes/win-x86" -Recurse -Force -ErrorAction SilentlyContinue
