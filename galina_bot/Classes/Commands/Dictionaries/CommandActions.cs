@@ -7,6 +7,8 @@ using System.Linq;
 using System.Media;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Win32;
+using System.Reflection;
 namespace galina_bot.Classes.Commands.Dictionaries
 {
     internal class CommandActions
@@ -41,6 +43,39 @@ namespace galina_bot.Classes.Commands.Dictionaries
                 SystemSounds.Asterisk.Play(); //Звук, как знак того, что система поняла команду и время
             }
 
+        }
+
+        public static void AddToStartup()
+        {
+            // 1. Получаем полный путь к текущему exe-файлу
+            string exePath = Assembly.GetExecutingAssembly().Location;
+
+            // 2. Открываем ветку реестра для автозагрузки текущего пользователя
+            using (RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true))
+            {
+                if (key != null)
+                {
+                    // 3. Записываем путь. 
+                    // Если ключ "GalinaBot" уже есть, он перезапишется на новый путь
+                    // Кавычки вокруг exePath нужны на случай, если в пути есть пробелы.
+                    key.SetValue("GalinaBot", $"\"{exePath}\"");
+                    Console.WriteLine("Бот успешно добавлен в автозагрузку!");
+                }
+            }
+        }
+
+        public static void RemoveFromStartup()
+        {
+            using (RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true))
+            {
+                if (key != null)
+                {
+                    // Удаляем ключ "GalinaBot". 
+                    // Если его нет, программа не упадет (спасибо false вторым параметром)
+                    key.DeleteValue("GalinaBot", false);
+                    Console.WriteLine("Бот удален из автозагрузки.");
+                }
+            }
         }
     }
 }
