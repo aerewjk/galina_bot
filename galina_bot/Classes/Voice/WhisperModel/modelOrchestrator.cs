@@ -83,6 +83,7 @@ namespace galina_bot.Classes.Voice.WhisperModel
                 {
                     Console.WriteLine("Файл модели был найден");
                     await ModelInit();
+                    _InactiveTimer?.Start(); //Запуск таймера сразу после обнаружения модели. Чтобы если пользователь ничего не говорил ей впринципе - она тоже уходила в сон
                 }
             }
         }
