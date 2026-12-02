@@ -25,7 +25,7 @@ namespace galina_bot.Classes.Voice.WhisperModel
 
         //Константы для работы модуля
         static string[] models = ["Tiny", "Base", "Small", "Medium", "LargeV3Turbo"]; //Массив с названиями доступных моделей
-        static string modelFileName = "whisperVoiceModel.bin"; //Название файла, в котором хранится модель. Используется для скачивания и проверки
+        static string modelFileName = "";
         static string? choosed_model; //Переменная, в которой хранится имя выбранной пользователем модели, создается заранее.
 
         //Создание таймера для отсчета времени неактивности
@@ -52,25 +52,40 @@ namespace galina_bot.Classes.Voice.WhisperModel
                 _factory = null;
                 Console.WriteLine("Модель выгружена");
             };
+
+            // Получаем путь к папке AppData\Local (например, C:\Users\Имя\AppData\Local)
+            string appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+            // Создаем там папку для нашего бота (чтобы не мусорить в корне)
+            string botFolder = Path.Combine(appDataPath, "GalinaBot");
+            Directory.CreateDirectory(botFolder); // Создаст папку, если ее нет (если есть - ничего не сделает)
+
+            // Итоговый путь к файлу
+            modelFileName = Path.Combine(botFolder, "whisperVoiceModel.bin");
+            Console.WriteLine($"Итоговый путь до модели: {modelFileName}");
         }
         public async Task ModelSetup() //Этот метод подготавливает модель к работе. Для начала он проверяет, существует ли уже файл модели, или еще нет. Если нет, то скачивает, а после - запускает Инициализацию и настройку, которая выплевывает в поля processor
         {
-            bool isModelExists = _modelCheck.CheckModel(modelFileName); // Запуск метода, ищущий файл модели (Возвращает true или false в зависимости от того, найдет ее или нет)
-            if (isModelExists == false)
-            {
-                choosed_model = _modelChange.ChangeModel(models); //Пользователь выбирает модель. Она возвращается в качестве строки с названием
-                Task<bool> task = _modelDownloading.ModelDownloadAsync(modelFileName, choosed_model); //Активируем скачивание, передавая в метод пользовательский выбор и название, которым хотим обозвать файл модели
-                bool result_downloading = await task;
-                if (result_downloading)
-                {
-                    Console.WriteLine("Скачивание прошло успешно!");
-                    await ModelInit();
-                }
-            }
+            if (modelFileName == null) { Console.WriteLine("Возникла непредвиденная ошибка с путем до файла модели"); }
             else
             {
-                Console.WriteLine("Файл модели был найден");
-                await ModelInit();
+                bool isModelExists = _modelCheck.CheckModel(modelFileName); // Запуск метода, ищущий файл модели (Возвращает true или false в зависимости от того, найдет ее или нет)
+                if (isModelExists == false)
+                {
+                    choosed_model = _modelChange.ChangeModel(models); //Пользователь выбирает модель. Она возвращается в качестве строки с названием
+                    Task<bool> task = _modelDownloading.ModelDownloadAsync(modelFileName, choosed_model); //Активируем скачивание, передавая в метод пользовательский выбор и название, которым хотим обозвать файл модели
+                    bool result_downloading = await task;
+                    if (result_downloading)
+                    {
+                        Console.WriteLine("Скачивание прошло успешно!");
+                        await ModelInit();
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Файл модели был найден");
+                    await ModelInit();
+                }
             }
         }
         private async Task ModelInit() //Создает и выплевывает в поле объекты _processor и _factory

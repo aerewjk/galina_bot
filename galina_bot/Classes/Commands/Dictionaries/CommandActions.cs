@@ -48,7 +48,7 @@ namespace galina_bot.Classes.Commands.Dictionaries
         public static void AddToStartup()
         {
             // 1. Получаем полный путь к текущему exe-файлу
-            string exePath = Assembly.GetExecutingAssembly().Location;
+            string exePath = Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
 
             // 2. Открываем ветку реестра для автозагрузки текущего пользователя
             using (RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true))
@@ -69,7 +69,7 @@ namespace galina_bot.Classes.Commands.Dictionaries
             using (RegistryKey? key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true))
             {
                 if (key != null)
-                {
+                {   
                     // Удаляем ключ "GalinaBot". 
                     // Если его нет, программа не упадет (спасибо false вторым параметром)
                     key.DeleteValue("GalinaBot", false);
