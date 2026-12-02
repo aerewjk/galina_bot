@@ -55,14 +55,12 @@ namespace galina_bot.Classes.Voice.WhisperModel
 
             // Получаем путь к папке AppData\Local (например, C:\Users\Имя\AppData\Local)
             string appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-
-            // Создаем там папку для нашего бота (чтобы не мусорить в корне)
+            // Создаем там папку для нашего бота
             string botFolder = Path.Combine(appDataPath, "GalinaBot");
             Directory.CreateDirectory(botFolder); // Создаст папку, если ее нет (если есть - ничего не сделает)
-
             // Итоговый путь к файлу
             modelFileName = Path.Combine(botFolder, "whisperVoiceModel.bin");
-            Console.WriteLine($"Итоговый путь до модели: {modelFileName}");
+
         }
         public async Task ModelSetup() //Этот метод подготавливает модель к работе. Для начала он проверяет, существует ли уже файл модели, или еще нет. Если нет, то скачивает, а после - запускает Инициализацию и настройку, которая выплевывает в поля processor
         {
