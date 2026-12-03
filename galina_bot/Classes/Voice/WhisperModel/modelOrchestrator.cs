@@ -77,6 +77,7 @@ namespace galina_bot.Classes.Voice.WhisperModel
                     {
                         Console.WriteLine("Скачивание прошло успешно!");
                         await ModelInit();
+                        _InactiveTimer?.Start();
                     }
                 }
                 else
