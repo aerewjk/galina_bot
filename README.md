@@ -22,6 +22,6 @@ Galinabot (aka Галя) - разрабатывающийся локальный
 
 ### Стек технологий:
 * **Распознавание речи:** [Whisper.net](https://github.com/sandrohanea/whisper.net) (обертка для C#) и модель [OpenAI Whisper](link).
-* **Парсинг математики:** [NCalc](https://github.com/ncalc/ncalc) — для вычисления таймеров.
-* **Хуки клавиатуры:** [WindowsInput](https://github.com/MediatedCommunications/WindowsInput) — для перехвата горячих клавиш.
+* **Парсинг математики:** [NCalc](https://github.com/ncalc/ncalc) - для вычисления таймеров.
+* **Хуки клавиатуры:** [WindowsInput](https://github.com/MediatedCommunications/WindowsInput) - для перехвата горячих клавиш.
 * **Генерация Changelog:** [git-cliff](https://github.com/orhun/git-cliff)
