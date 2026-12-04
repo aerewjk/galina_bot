@@ -11,6 +11,11 @@ namespace galina_bot.Classes.Commands.TimeCommands
     {
         public static string timeParse(string TimePhrase)
         {
+            TimePhrase = TimePhrase.Replace("полчаса", "30 минут");
+            TimePhrase = TimePhrase.Replace("пол часа", "30 минут");
+            TimePhrase = TimePhrase.Replace("полтора часа", "1 час 30 минут");
+            TimePhrase = TimePhrase.Replace("пол тора часа", "1 час 30 минут");
+            TimePhrase = TimePhrase.Replace("четверть часа", "15 минут");
             //Отрабатывают подстановку для конкретных единичных вариаций времени
             TimePhrase = TimePhrase.Replace("секунду", "1 +");
             TimePhrase = TimePhrase.Replace("минуту", "60 +");
