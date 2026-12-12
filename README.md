@@ -1,4 +1,4 @@
-#En
+# En
 # Galina_bot
 Galinabot (aka Galya) is a local, voice-controlled bot currently under development, designed to handle routine commands.
 
@@ -25,7 +25,7 @@ Press and hold the hotkeys (by default, **Ctrl + Alt**, then press and hold the 
 * **Speech Recognition:** [Whisper.net](https://github.com/sandrohanea/whisper.net) (a C# wrapper) and the [OpenAI Whisper](link) model. * **Mathematical parsing:** [NCalc](https://github.com/ncalc/ncalc) – for calculating timers.
 * **Keyboard hooks:** [WindowsInput](https://github.com/MediatedCommunications/WindowsInput) – for intercepting hotkeys.
 * **Changelog generation:** [git-cliff](https://github.com/orhun/git-cliff)
-#Ru
+# Ru
 # Galina_bot
 Galinabot (aka Галя) - разрабатывающийся локальный бот с голосовым управлением, нацеленный на работу с рутинными командами.
 
